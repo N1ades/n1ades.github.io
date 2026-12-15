@@ -26,8 +26,8 @@
 <meta name="twitter:image:alt" content="Nyades Lab demos of Stocking Pull, BodyPen, Nyades FT and Binary Black Hole Halo">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="shop.css?v=2">
-<script src="shop.js" defer></script>
+<link rel="stylesheet" href="shop.css?v=3">
+<script src="shop.js?v=2" defer></script>
 </head>
 <body>
 <header>
@@ -58,7 +58,7 @@
     <div class="products">
       <article>
         <button type="button" class="tile" data-id="stocking-pull" aria-haspopup="dialog">
-          <video muted loop playsinline preload="none" poster="stocking-pull.webp" src="stocking-pull.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="stocking-pull.webp" src="stocking-pull.mp4?v=2" aria-hidden="true"></video>
           <span class="name">Stocking Pull</span>
         </button>
         <div class="stores">
@@ -69,7 +69,7 @@
       </article>
       <article>
         <button type="button" class="tile" data-id="bodypen" aria-haspopup="dialog">
-          <video muted loop playsinline preload="none" poster="bodypen.webp" src="bodypen.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="bodypen.webp" src="bodypen.mp4?v=2" aria-hidden="true"></video>
           <span class="name">BodyPen</span>
         </button>
         <div class="stores">
@@ -80,7 +80,7 @@
       </article>
       <article>
         <button type="button" class="tile" data-id="gogoloco" aria-haspopup="dialog">
-          <video muted loop playsinline preload="none" poster="gogoloco.webp" src="gogoloco.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="gogoloco.webp?v=2" src="gogoloco.mp4?v=2" aria-hidden="true"></video>
           <span class="name">GoGoLoco Fusion</span>
         </button>
         <div class="stores">
@@ -102,7 +102,7 @@
       </article>
       <article>
         <button type="button" class="tile" data-id="blending" aria-haspopup="dialog">
-          <video muted loop playsinline preload="none" poster="blending.webp" src="blending.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="blending.webp" src="blending.mp4?v=2" aria-hidden="true"></video>
           <span class="name">Normal &amp; Color Blending</span>
         </button>
         <div class="stores">
@@ -113,7 +113,7 @@
       </article>
       <article>
         <button type="button" class="tile" data-id="halo" aria-haspopup="dialog">
-          <video muted loop playsinline preload="none" poster="halo.webp" src="halo.mp4" aria-hidden="true"></video>
+          <video muted loop playsinline preload="none" poster="halo.webp" src="halo.mp4?v=2" aria-hidden="true"></video>
           <span class="name">Binary Black Hole Halo</span>
         </button>
         <div class="stores">
@@ -127,7 +127,10 @@
     <div class="bundles">
       <article>
         <button type="button" class="bundle" data-id="pack" aria-haspopup="dialog">
-          <span class="stack"><img src="stocking-pull.webp" alt=""><img src="bodypen.webp" alt=""></span>
+          <span class="stack" aria-hidden="true">
+            <video muted loop playsinline preload="none" poster="stocking-pull.webp" src="stocking-pull.mp4?v=2"></video>
+            <video muted loop playsinline preload="none" poster="bodypen.webp" src="bodypen.mp4?v=2"></video>
+          </span>
           <span class="name">Avatar Gimmicks Pack</span>
         </button>
         <div class="stores">
@@ -137,7 +140,11 @@
       </article>
       <article>
         <button type="button" class="bundle" data-id="complete" aria-haspopup="dialog">
-          <span class="stack"><img src="nyades-ft.webp" alt=""><img src="halo.webp" alt=""><img src="bodypen.webp" alt=""></span>
+          <span class="stack" aria-hidden="true">
+            <video muted loop playsinline preload="none" poster="nyades-ft.webp" src="nyades-ft.mp4"></video>
+            <video muted loop playsinline preload="none" poster="halo.webp" src="halo.mp4?v=2"></video>
+            <video muted loop playsinline preload="none" poster="bodypen.webp" src="bodypen.mp4?v=2"></video>
+          </span>
           <span class="name">Complete Collection</span>
         </button>
         <div class="stores">

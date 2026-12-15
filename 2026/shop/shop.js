@@ -77,40 +77,46 @@ copy.onclick = async () => {
 };
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-function play(video) {
-  if (!video || reduced.matches) return;
-  video.muted = true;
-  video.play().catch(() => {});
-}
-play($('#orbit'));
-reduced.onchange = () => {
-  if (reduced.matches) document.querySelectorAll('video').forEach(video => video.pause());
-  else play($('#orbit'));
-};
-
 const dialog = $('dialog');
+const visible = new Set();
+function syncPlayback() {
+  for (const video of document.querySelectorAll('video')) {
+    const active = dialog.open ? dialog.contains(video) : visible.has(video);
+    if (!active || document.hidden || reduced.matches) {
+      video.pause();
+    } else if (video.paused) {
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  }
+}
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) visible.add(entry.target);
+    else visible.delete(entry.target);
+  }
+  syncPlayback();
+});
+document.querySelectorAll('main video').forEach(video => observer.observe(video));
+document.addEventListener('visibilitychange', syncPlayback);
+reduced.onchange = syncPlayback;
+
 if (dialog.showModal) {
   document.body.classList.add('enhanced');
   for (const button of document.querySelectorAll('article button')) {
-    const video = button.querySelector('video');
-    if (video) {
-      button.onpointerenter = event => { if (event.pointerType === 'mouse') play(video); };
-      button.onpointerleave = () => { if (!video.paused) video.load(); };
-    }
     button.onclick = () => {
-      if (video && !video.paused) video.load();
       const demo = button.firstElementChild.cloneNode(true);
       $('#demo').replaceChildren(demo);
       $('#product-name').textContent = button.querySelector('.name').textContent;
       $('#description').textContent = text[button.dataset.id];
       $('#destinations').replaceChildren(button.nextElementSibling.cloneNode(true));
       dialog.showModal();
-      if (video) play(demo);
+      syncPlayback();
     };
   }
   dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
   dialog.onclose = () => {
-    $('#demo video')?.pause();
     $('#demo').replaceChildren();
+    syncPlayback();
   };
 }
