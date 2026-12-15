@@ -52,7 +52,11 @@ body.go h1{opacity:1}
 .k{position:absolute;left:0;top:0;transform:translate(-50%,-50%);width:88px;display:flex;flex-direction:column;align-items:center;gap:8px;color:#ccc;text-decoration:none;font-size:12px;letter-spacing:.04em;animation:f 5s ease-in-out infinite;transition:color .2s}
 .k svg{width:50px;height:50px;color:var(--i);transition:transform .2s}
 @keyframes f{50%{translate:0 -6px}}
-.live .k{pointer-events:auto}
+.live .k,.live a.t{pointer-events:auto}
+a.t{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;text-decoration:none;opacity:1}
+a.t::after{content:"";width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);margin-left:5px;transition:translate .18s}
+a.t:hover::after,a.t:focus-visible::after{translate:3px 0}
+a.t:hover,a.t:focus-visible{text-shadow:0 0 10px #fff}
 .k:hover{color:#fff}
 .k::before{content:"";position:absolute;left:50%;top:-20px;width:90px;height:90px;margin-left:-45px;border-radius:50%;background:radial-gradient(closest-side,var(--i),transparent);opacity:.1;transition:opacity .2s;pointer-events:none;z-index:-1}
 .k:hover::before{opacity:.45}
@@ -138,7 +142,7 @@ html.cur #pf,html.cur #pf *{cursor:auto!important}html.cur #pf button,html.cur #
 </style></head><body>
 <canvas id="cv"></canvas><canvas id="fx"></canvas>
 <h1>NYADES</h1>
-<nav class="sr" aria-label="Nyades links"><h2>Dev</h2><ul><li><a href="https://github.com/N1ades">GitHub</a></li><li><a href="https://cdn.nyades.dev/">CDN</a></li><li><a href="https://dropcat.nyades.dev/">DropCat</a></li></ul><h2>Art / 3D</h2><ul><li><a href="https://sketchfab.com/nyades">Sketchfab</a></li><li><a href="https://www.artstation.com/fiylgnilunl">ArtStation</a></li></ul><h2>Shop</h2><ul><li><a href="https://nyades.booth.pm/">Booth</a></li><li><a href="https://nyades.gumroad.com/">Gumroad</a></li><li><a href="https://shop.nyades.dev/">Payhip</a></li></ul><h2>Support</h2><ul><li><a href="https://ko-fi.com/nyades">Ko-fi</a></li><li><a href="https://boosty.to/nyades">Boosty</a></li></ul><h2>Contact</h2><ul><li><a href="https://x.com/N1ades">X</a></li></ul></nav>
+<nav class="sr" aria-label="Nyades links"><h2>Dev</h2><ul><li><a href="https://github.com/N1ades">GitHub</a></li><li><a href="https://cdn.nyades.dev/">CDN</a></li><li><a href="https://dropcat.nyades.dev/">DropCat</a></li></ul><h2>Art / 3D</h2><ul><li><a href="https://sketchfab.com/nyades">Sketchfab</a></li><li><a href="https://www.artstation.com/fiylgnilunl">ArtStation</a></li></ul><h2><a href="/shop/">Shop</a></h2><ul><li><a href="https://nyades.booth.pm/">Booth</a></li><li><a href="https://nyades.gumroad.com/">Gumroad</a></li><li><a href="https://shop.nyades.dev/">Payhip</a></li></ul><h2>Support</h2><ul><li><a href="https://ko-fi.com/nyades">Ko-fi</a></li><li><a href="https://boosty.to/nyades">Boosty</a></li></ul><h2>Contact</h2><ul><li><a href="https://x.com/N1ades">X</a></li></ul></nav>
 <div id="st"></div>
 <canvas id="tx"></canvas>
 <div id="fps"></div><div id="cr"><i></i></div><div id="cd"><i></i></div>
@@ -728,7 +732,10 @@ addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){clearTimeout(_pu);_
 document.documentElement.addEventListener('mouseleave',()=>{mx=my=-1e5});
 G.forEach(g=>{
  const cw=document.createElement('div');cw.className='w';cw.style.setProperty('--c',g.c);
- cw.innerHTML='<div class="cl"></div><div class="t"'+dta(GK[g.n])+'>'+t(GK[g.n])+'</div>';st.appendChild(cw);
+ const title=document.createElement(g.n==='shop'?'a':'div');
+ if(g.n==='shop')title.href='/shop/';
+ title.className='t';title.dataset.t=GK[g.n];title.textContent=t(GK[g.n]);
+ cw.innerHTML='<div class="cl"></div>';cw.appendChild(title);st.appendChild(cw);
  g.el=cw;nodes.push({el:cw,g,j:-1});
  g.l.forEach((l,j)=>{
   const w=document.createElement('div');w.className='w';
