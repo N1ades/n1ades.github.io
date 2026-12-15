@@ -26,10 +26,14 @@
 <meta name="twitter:image:alt" content="Nyades Lab demos of Stocking Pull, BodyPen, Nyades FT and Binary Black Hole Halo">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="shop.css?v=3">
-<script src="shop.js?v=2" defer></script>
+<link rel="preload" href="nyades-row.png" as="image">
+<link rel="stylesheet" href="shop.css?v=4">
+<script src="space.js"></script>
+<script src="shop.js?v=3" defer></script>
 </head>
 <body>
+<canvas id="space" aria-hidden="true"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas>
 <header>
   <a class="back" href="/">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
@@ -43,7 +47,9 @@
 <main>
   <div class="brand">
     <h1>
-      <video id="orbit" muted loop playsinline preload="none" poster="orbit.webp" src="orbit.mp4" aria-hidden="true"></video>
+      <button id="orbit" type="button" disabled aria-label="Black hole">
+        <video muted loop playsinline preload="none" poster="orbit.webp" src="orbit.mp4" aria-hidden="true"></video>
+      </button>
       <img src="nyades.webp" width="720" height="126" alt="Nyades Lab">
       <span data-label="shop">Shop</span>
     </h1>

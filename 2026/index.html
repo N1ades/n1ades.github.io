@@ -37,6 +37,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <style>
+@view-transition{navigation:auto}
 :root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
 html,body{margin:0;background:#000;color:#eee;font:500 14px system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
@@ -137,7 +138,7 @@ html.cur #dp,html.cur #dp *,html.cur #db{cursor:auto!important}html.cur #dp butt
 html.cur #pf,html.cur #pf *{cursor:auto!important}html.cur #pf button,html.cur #pf select{cursor:pointer!important}
 @keyframes ig{0%,100%{opacity:.86}12%{opacity:1}20%{opacity:.84}38%{opacity:1}55%{opacity:.9}63%{opacity:.82}80%{opacity:.98}}
 .k svg{animation:ig 3.6s ease-in-out infinite;will-change:opacity}.k:nth-child(2n) svg{animation-duration:4.3s;animation-delay:-1.3s}.k:nth-child(3n) svg{animation-duration:3.1s;animation-delay:-2.1s}.k:nth-child(5n) svg{animation-duration:5s;animation-delay:-.7s}
-@media(prefers-reduced-motion:reduce){.k svg{animation:none}}
+@media(prefers-reduced-motion:reduce){.k svg{animation:none}::view-transition-group(*){animation-duration:0s}}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;pointer-events:none}
 </style></head><body>
 <canvas id="cv"></canvas><canvas id="fx"></canvas>
@@ -733,7 +734,14 @@ document.documentElement.addEventListener('mouseleave',()=>{mx=my=-1e5});
 G.forEach(g=>{
  const cw=document.createElement('div');cw.className='w';cw.style.setProperty('--c',g.c);
  const title=document.createElement(g.n==='shop'?'a':'div');
- if(g.n==='shop')title.href='/shop/';
+ if(g.n==='shop'){
+  title.href='/shop/';
+  title.addEventListener('click',e=>{
+   if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+   const entry={at:Date.now(),x:HX/W,y:HY/H,r:unit*.132*sm,spin:spA,tilt:tlA};
+   try{sessionStorage.setItem('ny_shop_entry',JSON.stringify(entry))}catch{}
+  });
+ }
  title.className='t';title.dataset.t=GK[g.n];title.textContent=t(GK[g.n]);
  cw.innerHTML='<div class="cl"></div>';cw.appendChild(title);st.appendChild(cw);
  g.el=cw;nodes.push({el:cw,g,j:-1});

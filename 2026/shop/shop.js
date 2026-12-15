@@ -1,5 +1,6 @@
 const labels = {
   en: {
+    orbit:'Send a ripple through the black hole',
     home:'Back to Nyades', shop:'Shop', products:'VRChat tools & gimmicks', bundles:'Bundles',
     copy:'Copy shop link', copied:'Link copied', close:'Close', stores:'Stores',
     'stocking-pull':'Grab stockings or sleeves in VRChat and pull until the fabric stretches and tears.',
@@ -12,6 +13,7 @@ const labels = {
     complete:'All six Nyades Lab products in one bundle.'
   },
   ru: {
+    orbit:'Запустить волну по кольцу чёрной дыры',
     home:'На главную', shop:'Магазин', products:'Инструменты для VRChat', bundles:'Наборы',
     copy:'Скопировать ссылку на магазин', copied:'Ссылка скопирована', close:'Закрыть', stores:'Магазины',
     'stocking-pull':'В VRChat можно потянуть за чулок или рукав аватара. Ткань растянется и порвётся.',
@@ -24,6 +26,7 @@ const labels = {
     complete:'Все шесть продуктов Nyades Lab в одном наборе.'
   },
   ja: {
+    orbit:'ブラックホールのリングに波紋を起こす',
     home:'ホームに戻る', shop:'ショップ', products:'VRChat ツール・ギミック', bundles:'セット',
     copy:'ショップのリンクをコピー', copied:'コピーしました', close:'閉じる', stores:'ショップ一覧',
     'stocking-pull':'VRChatでストッキングや袖をつかんで引っ張ると、布が伸びて破れます。',
@@ -36,6 +39,7 @@ const labels = {
     complete:'Nyades Labの全6製品をまとめたセットです。'
   },
   ko: {
+    orbit:'블랙홀 고리에 파동 보내기',
     home:'홈으로 돌아가기', shop:'상점', products:'VRChat 도구 및 기믹', bundles:'번들',
     copy:'상점 링크 복사', copied:'링크 복사 완료', close:'닫기', stores:'상점 목록',
     'stocking-pull':'VRChat에서 스타킹이나 소매를 잡아당기면 천이 늘어나다가 찢어집니다.',
@@ -58,6 +62,8 @@ const $ = selector => document.querySelector(selector);
 document.documentElement.lang = lang;
 document.querySelectorAll('[data-label]').forEach(el => el.textContent = text[el.dataset.label]);
 $('nav').ariaLabel = text.stores;
+$('h1').ariaLabel = 'Nyades Lab ' + text.shop;
+$('#orbit').ariaLabel = text.orbit;
 $('.close').ariaLabel = text.close;
 
 const copy = $('#copy');
