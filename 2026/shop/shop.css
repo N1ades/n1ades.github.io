@@ -135,6 +135,13 @@ dialog::backdrop {background:#000c; backdrop-filter:blur(8px)}
   .tile .name {padding:9px}
   header a, header button:not([hidden]) {font-size:12px; gap:4px}
 }
+@media (max-width:319px) {
+  header {flex-wrap:wrap}
+  .products {grid-template-columns:1fr}
+  .tile {aspect-ratio:333/288; font-size:16px}
+  .bundle .stack {display:none}
+  .info {padding:14px; overflow-wrap:anywhere}
+}
 @media (prefers-reduced-motion:reduce) {
   *::after,.stores a {transition:none}
 }
